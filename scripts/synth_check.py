@@ -68,8 +68,8 @@ def main() -> int:
         if "clk" not in info[top][1]:
             print(f"ERROR: {name}: {top} has no port named clk")
             errors += 1
-        if not 2.0 <= float(clk_ns) <= 2.5:
-            print(f"ERROR: {name}: CLK_NS {clk_ns} is outside 2.0 to 2.5")
+        if not 1.0 <= float(clk_ns) <= 10.0:
+            print(f"ERROR: {name}: CLK_NS {clk_ns} is outside 1.0 to 10.0")
             errors += 1
         chparam = ""
         if params != "-":

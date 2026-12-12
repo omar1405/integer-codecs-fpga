@@ -125,7 +125,28 @@ print(encoded_bits(blocks, "delta-rice", p) / len(values), "bits per value")
 ## PPA
 
 <!-- PPA-TABLE:BEGIN -->
+| Config | Parameters | LUT | FF | BRAM | DSP | Fmax (MHz) | Dynamic power (mW) |
+|---|---|--:|--:|--:|--:|--:|--:|
+| `rice_enc_d32` | DW=32, W=32, BLOCK=128 | 1,145 (105 as RAM) | 1,250 | 0.5 | 0 | 481 | 65 |
+| `rice_enc_d32_given` | DW=32, W=32, BLOCK=128, EST=0 | 944 (94 as RAM) | 1,067 | 0.5 | 0 | 477 | 64 |
+| `rice_dec_d32` | DW=32, W=32, BLOCK=128 | 984 (47 as RAM) | 428 | 0 | 0 | 308 | 44 |
+| `for_enc_d32` | DW=32, W=32, BLOCK=128 | 723 (100 as RAM) | 1,009 | 0.5 | 0 | 520 | 48 |
+| `for_dec_n1` | DW=32, W=32, BLOCK=128, N=1 | 493 (73 as RAM) | 652 | 0 | 0 | 578 | 29 |
+| `for_dec_n4` | DW=32, W=128, BLOCK=128, N=4 | 2,021 (208 as RAM) | 2,193 | 0 | 0 | 464 | 132 |
+| `for_dec_n8` | DW=32, W=256, BLOCK=128, N=8 | 4,451 (388 as RAM) | 4,286 | 0 | 0 | 334 | 225 |
+| `delta_dec_n1` | DW=32, N=1 | 35 | 104 | 0 | 0 | 775 | 3 |
+| `delta_dec_n8` | DW=32, N=8 | 745 | 593 | 0 | 0 | 338 | 41 |
+| `delta_rice_enc_d32` | DW=32, W=32, BLOCK=128 | 1,261 (140 as RAM) | 1,547 | 0.5 | 0 | 467 | 72 |
+| `delta_rice_dec_d32` | DW=32, W=32, BLOCK=128 | 1,054 (65 as RAM) | 658 | 0 | 0 | 316 | 50 |
+
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax is the lowest of three limits: the worst logic path, 1 / (clock period − WNS); the minimum clock period of the cells used, from the pulse-width checks of the timing report (637 MHz for a RAMB36, 600 MHz for an UltraRAM); and the 775 MHz limit of the clock buffer (DS925, speed grade -2), which an out-of-context run does not contain. BRAM counts RAMB36 tiles (a RAMB18 is 0.5); UltraRAM blocks are listed beside it.
+- **Dynamic power** is Vivado's vectorless estimate at the constrained clock, so compare it between configurations, not against measurements.
+- n/a means the run is missing or failed. Raw tool reports are not committed; the parsed CSV files are in [`ppa/results/`](ppa/results/).
 <!-- PPA-TABLE:END -->
+
+![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
+
+Each configuration has its own clock constraint, from 2.0 ns to 4.0 ns (see [`ppa/configs.txt`](ppa/configs.txt)). Ten of the eleven meet it. `delta_dec_n8` misses its 2.5 ns constraint by 0.46 ns and closes at 338 MHz, so constrain it at 3 ns. The encoders run at 467 to 520 MHz and take one value per clock. The Rice decoders run at 308 to 316 MHz and return one value per clock. The frame-of-reference decoder returns `N` values per clock: 578 MHz with one lane, 464 MHz with four and 334 MHz with eight, which is 2.67 billion 32-bit values per second at its Fmax when the source and sink keep up.
 
 ## Verification
 
