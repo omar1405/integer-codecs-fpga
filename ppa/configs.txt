@@ -1,0 +1,12 @@
+# NAME TOP CLK_NS PARAMS (comma-separated NAME=VALUE, or - for the defaults)
+rice_enc_d32        rice_enc        2.5  DW=32,W=32,BLOCK=128
+rice_enc_d32_given  rice_enc        2.5  DW=32,W=32,BLOCK=128,EST=0
+rice_dec_d32        rice_dec        4.0  DW=32,W=32,BLOCK=128
+for_enc_d32         for_enc         2.5  DW=32,W=32,BLOCK=128
+for_dec_n1          for_dec         2.5  DW=32,W=32,BLOCK=128,N=1
+for_dec_n4          for_dec         3.0  DW=32,W=128,BLOCK=128,N=4
+for_dec_n8          for_dec         4.0  DW=32,W=256,BLOCK=128,N=8
+delta_dec_n1        delta_dec       2.0  DW=32,N=1
+delta_dec_n8        delta_dec       2.5  DW=32,N=8
+delta_rice_enc_d32  delta_rice_enc  2.5  DW=32,W=32,BLOCK=128
+delta_rice_dec_d32  delta_rice_dec  4.0  DW=32,W=32,BLOCK=128
