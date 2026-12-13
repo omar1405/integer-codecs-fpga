@@ -61,7 +61,11 @@ module delta_dec #(
     // ---- stage 1: partial sums of the beat (Sklansky prefix network) ----------
     // Lanes past s_tcnt are zeroed, so the last partial sum is the total of the
     // beat. Lane 0 of the first beat of a block is zeroed too.
+    // Each entry depends only on the one before it. Some Verilator versions treat
+    // the whole array as one signal and report a loop.
+    /* verilator lint_off UNOPTFLAT */
     wire [N*DW-1:0] lvl [0:LV];
+    /* verilator lint_on UNOPTFLAT */
     genvar gi, gl;
     generate
         for (gi = 0; gi < N; gi = gi + 1) begin : g_in
