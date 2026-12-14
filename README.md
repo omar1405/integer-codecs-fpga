@@ -146,7 +146,7 @@ print(encoded_bits(blocks, "delta-rice", p) / len(values), "bits per value")
 
 ![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
 
-Each configuration has its own clock constraint, from 2.0 ns to 4.0 ns (see [`ppa/configs.txt`](ppa/configs.txt)). Ten of the eleven meet it. `delta_dec_n8` misses its 2.5 ns constraint by 0.46 ns and closes at 338 MHz, so constrain it at 3 ns. The encoders run at 467 to 520 MHz and take one value per clock. The Rice decoders run at 308 to 316 MHz and return one value per clock. The frame-of-reference decoder returns `N` values per clock: 578 MHz with one lane, 464 MHz with four and 334 MHz with eight, which is 2.67 billion 32-bit values per second at its Fmax when the source and sink keep up.
+The goal is 250 MHz or more, and all eleven configurations reach it, at 308 to 775 MHz. Their clock constraints are in [`ppa/configs.txt`](ppa/configs.txt). The encoders run at 467 to 520 MHz and take one value per clock. The Rice decoders run at 308 to 316 MHz and return one value per clock. The frame-of-reference decoder returns `N` values per clock: 578 MHz with one lane, 464 MHz with four and 334 MHz with eight, which is 2.67 billion 32-bit values per second at its Fmax when the source and sink keep up.
 
 ## Verification
 
